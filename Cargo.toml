@@ -1,0 +1,35 @@
+[package]
+name = "snaptrade"
+description = "Community Rust SDK for the SnapTrade API"
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+repository = "https://github.com/snaptrade-sdks"
+readme = "README.md"
+keywords = ["snaptrade", "brokerage", "trading", "fintech"]
+categories = ["api-bindings"]
+
+[dependencies]
+base64 = "0.22"
+hmac = "0.12"
+reqwest = { version = "0.12", default-features = false, features = ["json", "rustls-tls"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha2 = "0.10"
+thiserror = "2"
+tokio = { version = "1", features = ["rt", "time"], optional = true }
+
+[dev-dependencies]
+tokio = { version = "1", features = ["macros", "rt-multi-thread"] }
+wiremock = "0.6"
+base64 = "0.22"
+hmac = "0.12"
+sha2 = "0.10"
+
+[features]
+default = ["blocking"]
+# Provides `snaptrade::blocking`, a synchronous wrapper around the async client.
+blocking = ["dep:tokio", "tokio/rt-multi-thread"]
+
+[package.metadata.docs.rs]
+all-features = true
